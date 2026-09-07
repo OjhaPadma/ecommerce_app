@@ -1,11 +1,11 @@
 {
-    "name": "ecommerce_app",
-    "short_name": "ecommerce_app",
+    "name": "ShopSphere",
+    "short_name": "ShopSphere",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "ShopSphere e-commerce",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
