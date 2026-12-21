@@ -2,9 +2,7 @@
 
 Cross-platform Flutter e-commerce app (iOS, Android, Web): product discovery, cart/checkout, orders, and account management.
 
-**Demo video:** _add a 60–90s Loom/YouTube link here_
-
-[![CI](https://github.com/padma/ecommerce_app/actions/workflows/ci.yml/badge.svg)](https://github.com/padma/ecommerce_app/actions/workflows/ci.yml)
+[![CI](https://github.com/OjhaPadma/ecommerce_app/actions/workflows/ci.yml/badge.svg)](https://github.com/OjhaPadma/ecommerce_app/actions/workflows/ci.yml) ![Flutter](https://img.shields.io/badge/Flutter-Dart-02569B?logo=flutter) ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
 ## Architecture
 
@@ -96,3 +94,7 @@ firebase deploy --only hosting
 ## Metrics
 
 Measure in DevTools after a catalog scroll, then replace this section with real numbers (initial isolate load, image cache, jank frames). Do not invent figures.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
