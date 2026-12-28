@@ -1,8 +1,21 @@
+<img src="docs/icon.png" width="88" alt="ShopSphere app icon">
+
 # ShopSphere
 
 Cross-platform Flutter e-commerce app (iOS, Android, Web): product discovery, cart/checkout, orders, and account management.
 
 [![CI](https://github.com/OjhaPadma/ecommerce_app/actions/workflows/ci.yml/badge.svg)](https://github.com/OjhaPadma/ecommerce_app/actions/workflows/ci.yml) ![Flutter](https://img.shields.io/badge/Flutter-Dart-02569B?logo=flutter) ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
+
+## See it running
+
+**[Watch the 22-second demo](docs/shopsphere-demo.mp4)**: a shopper finds a jacket, applies a promo code, checks out and opens the order. Android is on the left, iPhone on the right.
+
+| | Shop | Product | Cart | Checkout | Order tracking |
+|---|---|---|---|---|---|
+| **Android** | <img src="docs/screenshots/android/1-shop.png" width="150" alt="Android: product list"> | <img src="docs/screenshots/android/2-product.png" width="150" alt="Android: product page"> | <img src="docs/screenshots/android/3-cart.png" width="150" alt="Android: cart with a promo code"> | <img src="docs/screenshots/android/4-checkout.png" width="150" alt="Android: checkout"> | <img src="docs/screenshots/android/5-order.png" width="150" alt="Android: order tracking"> |
+| **iPhone** | <img src="docs/screenshots/ios/1-shop.png" width="150" alt="iPhone: product list"> | <img src="docs/screenshots/ios/2-product.png" width="150" alt="iPhone: product page"> | <img src="docs/screenshots/ios/3-cart.png" width="150" alt="iPhone: cart with a promo code"> | <img src="docs/screenshots/ios/4-checkout.png" width="150" alt="iPhone: checkout"> | <img src="docs/screenshots/ios/5-order.png" width="150" alt="iPhone: order tracking"> |
+
+**Try it on Android:** download the APK from the [Releases page](https://github.com/OjhaPadma/ecommerce_app/releases). On iPhone, build it from source with the steps below.
 
 ## Architecture
 
@@ -82,6 +95,16 @@ flutter test
 ```
 
 Business logic covered: auth BLoC, catalog pagination, cart/promo math, Dio failure mapping, product card / login validation widgets.
+
+## Signed Android APK
+
+Create `android/key.properties` (git ignores it) with `storeFile`, `storePassword`, `keyAlias` and `keyPassword`, then run:
+
+```bash
+flutter build apk --release
+```
+
+Without that file the build falls back to debug keys, so don't publish that APK.
 
 ## Web deploy
 

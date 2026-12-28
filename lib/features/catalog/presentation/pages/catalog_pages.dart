@@ -97,7 +97,7 @@ class _CatalogPageState extends State<CatalogPage> {
                   height: 52,
                   child: ListView(
                     scrollDirection: Axis.horizontal,
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                     children: [
                       Padding(
                         padding: const EdgeInsets.only(right: 8),
@@ -113,7 +113,7 @@ class _CatalogPageState extends State<CatalogPage> {
                         (category) => Padding(
                           padding: const EdgeInsets.only(right: 8),
                           child: FilterChip(
-                            label: Text(category),
+                            label: Text(categoryLabel(category)),
                             selected: state.category == category,
                             onSelected: (_) => context.read<CatalogBloc>().add(
                               CatalogCategorySelected(category),
@@ -201,7 +201,7 @@ class CategoriesPage extends StatelessWidget {
             itemBuilder: (context, index) {
               final category = state.categories[index];
               return ListTile(
-                title: Text(category),
+                title: Text(categoryLabel(category)),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () {
                   context.read<CatalogBloc>().add(CatalogCategorySelected(category));

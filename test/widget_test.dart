@@ -47,6 +47,11 @@ void main() {
     expect(tapped, isTrue);
   });
 
+  test('category labels are capitalised and spelled correctly', () {
+    expect(categoryLabel('jewelery'), 'Jewelry');
+    expect(categoryLabel("men's clothing"), "Men's clothing");
+  });
+
   testWidgets('ErrorView retry is available', (tester) async {
     var retried = false;
     await tester.pumpWidget(

@@ -99,6 +99,7 @@ class _ShopSphereAppState extends State<ShopSphereApp> {
             builder: (context, locale) {
               return MaterialApp.router(
                 title: 'ShopSphere',
+                debugShowCheckedModeBanner: false,
                 theme: AppTheme.light(),
                 darkTheme: AppTheme.dark(),
                 themeMode: themeMode,

@@ -55,13 +55,15 @@ class _CartPageState extends State<CartPage> {
         children: [
           ...state.items.map((item) {
             return Card(
+              margin: const EdgeInsets.only(bottom: 8),
               child: ListTile(
+                contentPadding: const EdgeInsets.only(left: 16, right: 4),
                 leading: CachedNetworkImage(
                   imageUrl: item.product.image,
                   width: 56,
                   memCacheWidth: 112,
                 ),
-                title: Text(item.product.title, maxLines: 2),
+                title: Text(item.product.title, maxLines: 2, overflow: TextOverflow.ellipsis),
                 subtitle: PriceText(item.lineTotal),
                 trailing: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -114,7 +116,7 @@ class _CartPageState extends State<CartPage> {
           ),
           const SizedBox(height: 16),
           _Line(label: l10n.subtotal, amount: totals.subtotal),
-          _Line(label: l10n.discount, amount: -totals.discount),
+          if (totals.discount > 0) _Line(label: l10n.discount, amount: -totals.discount),
           _Line(
             label: l10n.shipping,
             amount: totals.shipping,
