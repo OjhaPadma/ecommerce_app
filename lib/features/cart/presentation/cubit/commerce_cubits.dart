@@ -61,9 +61,15 @@ class CartCubit extends Cubit<CartState> {
 
   Future<void> remove(int productId) => _repository.remove(productId);
 
-  Future<void> clear() => _repository.clear();
+  Future<void> clear() async {
+    await _repository.clear();
+    emit(state.copyWith(clearPromo: true));
+  }
 
-  Future<void> mergeOnLogin() => _repository.mergeOnLogin();
+  Future<void> mergeOnLogin() async {
+    await _repository.mergeOnLogin();
+    await reload();
+  }
 
   Future<void> reload() async {
     emit(state.copyWith(items: await _repository.loadItems()));
@@ -141,6 +147,7 @@ class OrdersCubit extends Cubit<OrdersState> {
 
   Future<void> advance(String id) async {
     await _repository.advanceStatus(id);
+    await reload();
   }
 
   Future<void> reload() async {

@@ -10,7 +10,7 @@ class PushNotificationService {
 
   Future<void> init() async {
     if (kIsWeb) return;
-    const android = AndroidInitializationSettings('@mipmap/ic_launcher');
+    const android = AndroidInitializationSettings('ic_launcher_foreground');
     const ios = DarwinInitializationSettings();
     await _plugin.initialize(
       const InitializationSettings(android: android, iOS: ios),
@@ -23,10 +23,16 @@ class PushNotificationService {
     required String status,
   }) async {
     if (!_ready) return;
+    // Android 13+ shows nothing until the user agrees; iOS asks during init().
+    await _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >()
+        ?.requestNotificationsPermission();
     await _plugin.show(
       orderId.hashCode,
       'Order update',
-      'Order $orderId is now $status',
+      'Order #${orderId.substring(0, 8)} is now $status',
       const NotificationDetails(
         android: AndroidNotificationDetails(
           'orders',

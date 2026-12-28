@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:ecommerce_app/core/widgets/feedback.dart';
 import 'package:ecommerce_app/core/widgets/product_card.dart';
@@ -16,9 +18,20 @@ class CartPage extends StatefulWidget {
 
 class _CartPageState extends State<CartPage> {
   final _promo = TextEditingController();
+  late final StreamSubscription<CartState> _cartChanges;
+
+  @override
+  void initState() {
+    super.initState();
+    // This tab stays alive after checkout, so empty the used code by hand.
+    _cartChanges = context.read<CartCubit>().stream.listen((state) {
+      if (state.items.isEmpty && state.promoCode == null) _promo.clear();
+    });
+  }
 
   @override
   void dispose() {
+    _cartChanges.cancel();
     _promo.dispose();
     super.dispose();
   }
