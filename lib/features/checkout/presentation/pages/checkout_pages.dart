@@ -91,7 +91,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.checkout)),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(16) + EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
         children: [
           Text(l10n.shippingAddress, style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 12),
@@ -184,8 +184,8 @@ class OrderConfirmationPage extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(title: Text(l10n.orderConfirmed)),
-      body: Padding(
-        padding: const EdgeInsets.all(24),
+      body: SafeArea(
+        minimum: const EdgeInsets.all(24),
         child: Column(
           children: [
             const Icon(Icons.check_circle, size: 72, color: Colors.green),
@@ -194,7 +194,7 @@ class OrderConfirmationPage extends StatelessWidget {
             const SizedBox(height: 8),
             Text(l10n.orderConfirmedBody, textAlign: TextAlign.center),
             const SizedBox(height: 8),
-            Text('#$orderId'),
+            Text('#${orderId.substring(0, 8)}'),
             const Spacer(),
             AppButton(
               label: l10n.viewOrders,

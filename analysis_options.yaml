@@ -5,6 +5,9 @@ analyzer:
     - build/**
     - ios/Pods/**
     - macos/Pods/**
+    - android/**
+    - ios/**
+    - web/**
 
 linter:
   rules:

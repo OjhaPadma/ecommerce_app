@@ -76,13 +76,14 @@ class OrderDetailPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text('#${order.id.substring(0, 8)}')),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(16) + EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
         children: [
           Text(order.address.summary),
           const SizedBox(height: 16),
           ...statuses.map((status) {
             final reached = status.index <= order!.status.index;
             return ListTile(
+              contentPadding: EdgeInsets.zero,
               leading: Icon(
                 reached ? Icons.check_circle : Icons.radio_button_unchecked,
                 color: reached ? Theme.of(context).colorScheme.primary : null,
@@ -98,6 +99,7 @@ class OrderDetailPage extends StatelessWidget {
           const Divider(),
           ...order.items.map(
             (item) => ListTile(
+              contentPadding: EdgeInsets.zero,
               title: Text(item.product.title),
               subtitle: Text('${l10n.quantity} ${item.quantity}'),
               trailing: PriceText(item.lineTotal),

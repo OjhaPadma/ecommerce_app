@@ -43,25 +43,31 @@ class ProfilePage extends StatelessWidget {
           ),
           const Divider(),
           ListTile(title: Text(l10n.appearance)),
-          SegmentedButton<ThemeMode>(
-            segments: [
-              ButtonSegment(value: ThemeMode.system, label: Text(l10n.systemTheme)),
-              ButtonSegment(value: ThemeMode.light, label: Text(l10n.lightTheme)),
-              ButtonSegment(value: ThemeMode.dark, label: Text(l10n.darkTheme)),
-            ],
-            selected: {theme},
-            onSelectionChanged: (value) => context.read<ThemeCubit>().setMode(value.first),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: SegmentedButton<ThemeMode>(
+              segments: [
+                ButtonSegment(value: ThemeMode.system, label: Text(l10n.systemTheme)),
+                ButtonSegment(value: ThemeMode.light, label: Text(l10n.lightTheme)),
+                ButtonSegment(value: ThemeMode.dark, label: Text(l10n.darkTheme)),
+              ],
+              selected: {theme},
+              onSelectionChanged: (value) => context.read<ThemeCubit>().setMode(value.first),
+            ),
           ),
           ListTile(title: Text(l10n.language)),
-          SegmentedButton<String>(
-            segments: const [
-              ButtonSegment(value: 'en', label: Text('English')),
-              ButtonSegment(value: 'es', label: Text('Español')),
-            ],
-            selected: {locale},
-            onSelectionChanged: (value) => context.read<LocaleCubit>().setLocale(value.first),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: SegmentedButton<String>(
+              segments: const [
+                ButtonSegment(value: 'en', label: Text('English')),
+                ButtonSegment(value: 'es', label: Text('Español')),
+              ],
+              selected: {locale},
+              onSelectionChanged: (value) => context.read<LocaleCubit>().setLocale(value.first),
+            ),
           ),
-          const Divider(),
+          const Divider(height: 32),
           ListTile(
             leading: const Icon(Icons.logout),
             title: Text(l10n.signOut),

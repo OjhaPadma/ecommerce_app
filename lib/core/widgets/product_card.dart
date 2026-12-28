@@ -44,6 +44,9 @@ class ProductCard extends StatelessWidget {
               child: Stack(
                 children: [
                   Positioned.fill(
+                    top: 12,
+                    left: 12,
+                    right: 12,
                     child: Hero(
                       tag: 'product-${product.id}',
                       child: CachedNetworkImage(

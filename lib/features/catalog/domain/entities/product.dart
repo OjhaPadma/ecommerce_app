@@ -1,4 +1,10 @@
 import 'package:equatable/equatable.dart';
+import 'package:intl/intl.dart';
+
+/// Display name for a FakeStoreAPI category, which arrives lower case with "jewelry" misspelled.
+String categoryLabel(String category) => category == 'jewelery'
+    ? 'Jewelry'
+    : toBeginningOfSentenceCase(category);
 
 class Product extends Equatable {
   const Product({

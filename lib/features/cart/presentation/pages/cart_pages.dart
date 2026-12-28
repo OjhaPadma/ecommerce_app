@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:ecommerce_app/core/widgets/feedback.dart';
 import 'package:ecommerce_app/core/widgets/product_card.dart';
@@ -16,9 +18,20 @@ class CartPage extends StatefulWidget {
 
 class _CartPageState extends State<CartPage> {
   final _promo = TextEditingController();
+  late final StreamSubscription<CartState> _cartChanges;
+
+  @override
+  void initState() {
+    super.initState();
+    // This tab stays alive after checkout, so empty the used code by hand.
+    _cartChanges = context.read<CartCubit>().stream.listen((state) {
+      if (state.items.isEmpty && state.promoCode == null) _promo.clear();
+    });
+  }
 
   @override
   void dispose() {
+    _cartChanges.cancel();
     _promo.dispose();
     super.dispose();
   }
@@ -55,13 +68,15 @@ class _CartPageState extends State<CartPage> {
         children: [
           ...state.items.map((item) {
             return Card(
+              margin: const EdgeInsets.only(bottom: 8),
               child: ListTile(
+                contentPadding: const EdgeInsets.only(left: 16, right: 4),
                 leading: CachedNetworkImage(
                   imageUrl: item.product.image,
                   width: 56,
                   memCacheWidth: 112,
                 ),
-                title: Text(item.product.title, maxLines: 2),
+                title: Text(item.product.title, maxLines: 2, overflow: TextOverflow.ellipsis),
                 subtitle: PriceText(item.lineTotal),
                 trailing: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -114,7 +129,7 @@ class _CartPageState extends State<CartPage> {
           ),
           const SizedBox(height: 16),
           _Line(label: l10n.subtotal, amount: totals.subtotal),
-          _Line(label: l10n.discount, amount: -totals.discount),
+          if (totals.discount > 0) _Line(label: l10n.discount, amount: -totals.discount),
           _Line(
             label: l10n.shipping,
             amount: totals.shipping,
